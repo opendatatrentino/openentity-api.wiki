@@ -1,5 +1,13 @@
 Note: all the following is very much work in progress
 
+[Mapping Refine Multiple Queries](Home#mapping-refine-multiple-queries)
+
+[Mapping Refine Service metadata](Home#mapping-refine-service-metadata) 
+
+[Mapping Refine Suggest service ](Home#mapping-refine-suggest-service) 
+
+_____________________________________________________________________________
+
 [Refine wiki info](https://github.com/OpenRefine/OpenRefine/wiki/Reconciliation-Service-API)  about reconciliation is quite complete except for the suggest api.
 
 ### Mapping Refine multiple queries 
