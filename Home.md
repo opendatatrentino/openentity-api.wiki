@@ -8,7 +8,7 @@ Note: all the following is very much work in progress
 
 _____________________________________________________________________________
 
-[Refine wiki info](https://github.com/OpenRefine/OpenRefine/wiki/Reconciliation-Service-API)  about reconciliation is quite complete except for the suggest api.
+[Refine wiki info](https://github.com/OpenRefine/OpenRefine/wiki/Reconciliation-Service-API)  about reconciliation is quite complete except for the suggest api. More info can be found in [Freebase Search API](https://developers.google.com/freebase/v1/search-overview) page
 
 ### Mapping Refine multiple queries 
 
@@ -194,6 +194,7 @@ Answer:
 
 ### Mapping Refine Service metadata 
 
+Returns a description of reconciliation and suggestion services. 
 
 Example for Freebase:
 
@@ -253,12 +254,12 @@ When reconciling _birthplace_, supposing Location has _country_ as attribute, we
 |Country of Residence|X|Country|
 
 
-
-
 #### Guess column type
-WE DON'T NEED TO IMPLEMENT THIS NOW 
+WE DON'T NEED TO IMPLEMENT THIS NOW (it's already handled in our schema matching part)
 
-#### suggest entities
+#### Suggest entities
+
+Given a partial name (amd maybe a type?), gives list of candidate entities
 
 Think we can use our multi query implementation for this.
 
@@ -266,7 +267,7 @@ Think we can use our multi query implementation for this.
 ### Mapping Refine Preview service 
 
 
-Gives back info on a particular entity
+Gives back info about a particular entity
 
 WE DON'T NEED TO IMPLEMENT THIS NOW, CAN USE REGULAR GetEntity CALLS
 
