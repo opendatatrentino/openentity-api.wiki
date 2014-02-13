@@ -21,9 +21,6 @@ Possible multiple query:
 http://reconcile.freebaseapps.com/reconcile?queries={ "q0" : {     "query" : "Ford Taurus",     "limit" : 3,     "type" : "/automotive/model",     "type_strict" : "any",     "properties" : [       { "p" : "year", "v" : 2009 },       { "pid" : "/automotive/model/make" , "v" : { "id" : "/en/ford" } }     ] }, "q1" : { "query" : "bar" } }
 ```
 
-_queries_ parameter in a nice format:
-
-
 query mapping: 
 
 type -> entityTypeId?
@@ -35,6 +32,7 @@ properties:
 pid -> attributeDefId?
 
 
+_queries_ parameter in a nice format:
 
 ```
 {
