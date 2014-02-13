@@ -1,4 +1,3 @@
-
 Note: all the following is very much work in progress
 
 [Refine wiki info](https://github.com/OpenRefine/OpenRefine/wiki/Reconciliation-Service-API)  about reconciliation is quite complete except for the suggest api.
@@ -233,9 +232,9 @@ WE DON'T NEED TO IMPLEMENT THIS NOW
 Example resource:
 
 |name|birthplace|country of residence|
-|String|Location|Location|
 |----|----------|--------------------|
-|David|Trento|Italy|
+|String|Location|Location|
+|David |Trento|Italy|
 
 
 When reconciling _birthplace_, supposing Location has _country_ as attribute, we should suggest _country_ as attribute of birthplace location
