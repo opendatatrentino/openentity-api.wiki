@@ -27,6 +27,7 @@ _queries_ parameter in a nice format:
 query mapping: 
 
 type -> entityTypeId?
+
 type_strict meaning?
 
 properties: 
