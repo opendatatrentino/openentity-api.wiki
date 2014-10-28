@@ -2,6 +2,10 @@
 
 [Design principles](Home#design-principles) 
 
+[Immutability](Home#immutability) 
+
+[Nullable values](Home#nullable-values 
+
 
 ### Status
 
@@ -21,11 +25,11 @@ will be major rework to properly support entity update. Code will stay in its ow
 - Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
 - Implementations will not be concerned with serialization, so API users will be able to use any serialization framework they prefer. TODO we might provide how-to examples/interfaces with Jackson in a separate module, though
 
-#### Immutability
+### Immutability
 
 Immutability prevents hard to find errors and in most cases doesn't actually hit perfomances. Thus interfaces shouldn't have methods for setting properties and most implementation classes should be immutable.  To this end, implementations will leverage classes and principles of  <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained" target="_blank">Google Guava immutable collections</a> 
 
-##### Cloning
+#### Cloning
 
 Immutable objects require shallow cloning of the object anytime a modification is needed. To easily clone objects with many fields, since Java clone() is deprecated,  we can use <a href="https://github.com/EsotericSoftware/kryo#copyingcloning" target="_blank"></a> Kryo:
 
@@ -36,7 +40,7 @@ Immutable objects require shallow cloning of the object anytime a modification i
 ```
 TODO check alternatives
 
-##### with methods
+#### with methods
 
 Class implementations instead of 'set' methods should thus have 'with' methods that always return a new copy, i.e.:
 
@@ -45,7 +49,7 @@ semText.with("Ciao")
 ```
 will produce a new SemanticText object with text "Ciao" and all other parameters equals to the original semText object.
 
-##### copyOf factory methods
+#### copyOf factory methods
 
 To copy the object of an existing interface static 'copyOf' methods are provided, i.e.:
 
@@ -55,7 +59,7 @@ SemanticText.copyOf(ISemanticText semText)
 
 will return a new object copied from semText OR the very same semText if it is an instance of SemanticText (and is thus immutable)
 
-##### Builder classes
+#### Builder classes
 
 TODO We need builder classes to create a new object by inexpensively modifying several parameters of an immutable object. So to have calls like
 
@@ -65,7 +69,7 @@ myObj.builder().withFoo("hello").withBar("world").build();
 
 that create only ONE new object instead of two (one for each _with_ call).
 
-#### Nullable values
+### Nullable values
 
 To mark nullable variables we used the @Nullable tag from from JSR-305.  <a href="https://blogs.oracle.com/geertjan/entry/netbeans_ide_7_3_knows" target="_blank">Latest IDEs</a> can recognize the tag and warn about unchecked null usage. Wherever possible we also marked Refine nullable fields. We consider all the objects as non null unless marked otherwise. todo how to configure default value?
 
