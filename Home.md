@@ -34,7 +34,7 @@ Immutability prevents hard to find errors and in most cases doesn't actually hit
 
 #### Cloning
 
-Immutable objects require shallow cloning of the object anytime a modification is needed. To easily clone objects with many fields, since Java clone() is deprecated,  we can use <a href="https://github.com/EsotericSoftware/kryo#copyingcloning" target="_blank"></a> Kryo:
+Immutable objects require shallow cloning of the object anytime a modification is needed. To easily clone objects with many fields, since Java clone() is deprecated,  we can use <a href="https://github.com/EsotericSoftware/kryo#copyingcloning" target="_blank">Kryo</a> :
 
 ```
     Kryo kryo = new Kryo();
