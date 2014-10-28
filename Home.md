@@ -12,6 +12,7 @@
 #### 0.50 (in progress) 
 
 will be major rework to properly support entity update. Code will stay in its own branch-0.50 
+- See [Milestone 0.50](https://github.com/opendatatrentino/openentity-api/milestones/0.50)
 
 #### 0.26 (current)
 
