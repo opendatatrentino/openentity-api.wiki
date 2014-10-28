@@ -16,7 +16,7 @@ will be major rework to properly support entity update. Code will stay in its ow
 #### 0.26 (current)
 
 - Entity model: to be reworked, shrinked and needs implementation of interfaces
-- SemanticText and NLP stuff: has implementations and it's quite stable
+- SemanticText and NLP stuff: has implementations and it's quite stable. Maybe for SemanticText we should remove Sentence and just keep a list of words
 - provenance: to be removed and put in <a href="https://github.com/opendatatrentino/traceprov" target="_blank">TraceProv </a> repository
 
 ### Design principles
