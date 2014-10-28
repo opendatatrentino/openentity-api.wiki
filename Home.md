@@ -26,7 +26,7 @@ will be major rework to properly support entity update. Code will stay in its ow
 - Immutable classes should be used wherever possible
 - Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
 - Implementations will not be concerned with serialization, so API users will be able to use any serialization framework they prefer. TODO we might provide how-to examples/interfaces with Jackson in a separate module, though
-
+- Provenance will be handled in the separate <a href="https://github.com/opendatatrentino/traceprov" target="_blank">TraceProv </a> repository.
 
 ### Immutability
 
@@ -82,6 +82,6 @@ Example usage:
 @Nullable String s;
 ```
 
-TODO - probably using the <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained" target="_blank">Optional class of Guava</a>   would be better, but adopting it would cause compatibility problems with existing 
+TODO - probably using the <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained" target="_blank">Optional class of Guava</a>   would be better, but adopting it would cause compatibility problems with existing code
 
 
