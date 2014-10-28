@@ -25,7 +25,6 @@ will be major rework to properly support entity update. Code will stay in its ow
 - The API should be simple, without Java generics and deep class hierarchies
 - Immutable classes should be used wherever possible
 - Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
-- Class implementations should be 
 - Implementations will not be concerned with serialization, so API users will be able to use any serialization framework they prefer. TODO we might provide how-to examples/interfaces with Jackson in a separate module, though
 
 
