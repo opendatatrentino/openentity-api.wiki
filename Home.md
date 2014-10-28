@@ -27,7 +27,7 @@ For things to do, see [Milestone 0.50](https://github.com/opendatatrentino/opene
 - Immutable classes should be used wherever possible
 - Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
 - Implementations will not be concerned with serialization, so API users will be able to use any serialization framework they prefer. TODO we might provide how-to examples/interfaces with Jackson in a separate module, though
-- Provenance will be handled in the separate <a href="https://github.com/opendatatrentino/traceprov" target="_blank">TraceProv </a> repository.
+- Provenance will be handled in the separate <a href="https://github.com/opendatatrentino/traceprov" target="_blank">TraceProv </a> repository. Since currently most projects will depend on TraceProv, utility functions should go there, in <a href="https://github.com/opendatatrentino/traceprov/blob/master/src/main/java/eu/trentorise/opendata/traceprov/impl/TraceProvUtils.java" target="_blank"> TraceProvUtils </a> class
 
 ### Immutability
 
