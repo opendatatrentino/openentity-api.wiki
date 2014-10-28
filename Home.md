@@ -17,12 +17,39 @@ will be major rework to properly support entity update. Code will stay in its ow
 
 ### Design principles
 
-OpenEntity should be a generic interface to support a variety of knowledge bases. Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
+- OpenEntity should be a generic interface to support a variety of knowledge bases. 
+- Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
+- Implementations will not be concerned with serialization, so API users will be able to use any serialization framework they prefer. TODO we might provide how-to examples/interfaces with Jackson in a separate module, though
 
 #### Immutability
 
 Immutability prevents hard to find errors and in most cases doesn't actually hit perfomances. Thus interfaces shouldn't have methods for setting properties and most implementation classes should be immutable.  To this end, implementations will leverage classes and principles of  <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained" target="_blank">Google Guava immutable collections</a> 
 
+##### Cloning
+
+Immutable objects require shallow cloning of the object anytime a modification is needed. To easily clone objects with many fields, since Java clone() is deprecated,  we can use <a href="https://github.com/EsotericSoftware/kryo#copyingcloning" target="_blank"></a> Kryo:
+
+```
+    Kryo kryo = new Kryo();
+    SomeClass someObject = ...
+    SomeClass copy2 = kryo.copyShallow(someObject);
+```
+TODO check alternatives
+
+Class implementations instead of 'set' meathods should thus have 'with' methods that always return a new copy, i.e.:
+
+```
+semanticText.with("Ciao")
+```
+will produce a new SemanticText object with text "Ciao" and all other parameters equals to the original semanticText object.
+
+To copy the object of an existing interface static 'copyOf' methods are provided, i.e.:
+
+```
+SemanticText.copyOf(ISemanticText semText)
+```
+
+will return a new object copied from semText OR the very same sameText if it is an instance of SemanticText (and is thus immutable)
 
 #### Nullable values
 
