@@ -17,7 +17,7 @@ will be major rework to properly support entity update. Code will stay in its ow
 
 ### Design principles
 
-OpenEntity should be a generic interface to support a variety of knowledge bases. 
+OpenEntity should be a generic interface to support a variety of knowledge bases. Classes should be expected to have missing values, either because not offered by the knowledge base or too expensive to fetch (for example, batch read of entities might not be available). 
 
 #### Immutability
 
