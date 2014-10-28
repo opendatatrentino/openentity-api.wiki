@@ -21,7 +21,7 @@ OpenEntity should be a generic interface to support a variety of knowledge bases
 
 #### Immutability
 
-Immutability prevents hard to find errors and in most cases doesn't actually hit perfomances. Thus interfaces shouldn't have methods for setting properties and most implementation classes should be immutable.  To this end, implementations will leverage  <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained" target="_blank">Google Guava immutable collections</a>
+Immutability prevents hard to find errors and in most cases doesn't actually hit perfomances. Thus interfaces shouldn't have methods for setting properties and most implementation classes should be immutable.  To this end, implementations will leverage classes and principles of  <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained" target="_blank">Google Guava immutable collections</a> 
 
 
 #### Nullable values
