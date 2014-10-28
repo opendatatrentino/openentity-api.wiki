@@ -36,12 +36,12 @@ Immutable objects require shallow cloning of the object anytime a modification i
 ```
 TODO check alternatives
 
-Class implementations instead of 'set' meathods should thus have 'with' methods that always return a new copy, i.e.:
+Class implementations instead of 'set' methods should thus have 'with' methods that always return a new copy, i.e.:
 
 ```
-semanticText.with("Ciao")
+semText.with("Ciao")
 ```
-will produce a new SemanticText object with text "Ciao" and all other parameters equals to the original semanticText object.
+will produce a new SemanticText object with text "Ciao" and all other parameters equals to the original semText object.
 
 To copy the object of an existing interface static 'copyOf' methods are provided, i.e.:
 
@@ -49,7 +49,7 @@ To copy the object of an existing interface static 'copyOf' methods are provided
 SemanticText.copyOf(ISemanticText semText)
 ```
 
-will return a new object copied from semText OR the very same sameText if it is an instance of SemanticText (and is thus immutable)
+will return a new object copied from semText OR the very same semText if it is an instance of SemanticText (and is thus immutable)
 
 #### Nullable values
 
