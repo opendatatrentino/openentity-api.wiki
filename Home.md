@@ -1,5 +1,4 @@
 
-
 [Status](Home#status)
 
 [Design principles](Home#design-principles) 
@@ -9,7 +8,7 @@
 
 #### 0.27 (in progress) 
 
-will be major rework to properly support update. Code will stay in its own branch-0.27 
+will be major rework to properly support entity update. Code will stay in its own branch-0.27 
 
 #### 0.26 (current)
 
