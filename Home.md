@@ -21,9 +21,13 @@ will be major rework to properly support entity update. Code will stay in its ow
 
 ### Design principles
 
-- OpenEntity should be a generic interface to support a variety of knowledge bases. 
+- OpenEntity should be a generic interface to support a variety of knowledge bases
+- The API should be simple, without Java generics and deep class hierarchies
+- Immutable classes should be used wherever possible
 - Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
+- Class implementations should be 
 - Implementations will not be concerned with serialization, so API users will be able to use any serialization framework they prefer. TODO we might provide how-to examples/interfaces with Jackson in a separate module, though
+
 
 ### Immutability
 
@@ -80,6 +84,5 @@ Example usage:
 ```
 
 TODO - probably using the <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained" target="_blank">Optional class of Guava</a>   would be better, but adopting it would cause compatibility problems with existing 
-
 
 
