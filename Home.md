@@ -36,12 +36,16 @@ Immutable objects require shallow cloning of the object anytime a modification i
 ```
 TODO check alternatives
 
+##### with methods
+
 Class implementations instead of 'set' methods should thus have 'with' methods that always return a new copy, i.e.:
 
 ```
 semText.with("Ciao")
 ```
 will produce a new SemanticText object with text "Ciao" and all other parameters equals to the original semText object.
+
+##### copyOf factory methods
 
 To copy the object of an existing interface static 'copyOf' methods are provided, i.e.:
 
@@ -50,6 +54,16 @@ SemanticText.copyOf(ISemanticText semText)
 ```
 
 will return a new object copied from semText OR the very same semText if it is an instance of SemanticText (and is thus immutable)
+
+##### Builder classes
+
+TODO We need builder classes to create a new object by inexpensively modifying several parameters of an immutable object. So to have calls like
+
+```
+myObj.builder().withFoo("hello").withBar("world").build();
+```
+
+that create only ONE new object instead of two (one for each _with_ call).
 
 #### Nullable values
 
