@@ -22,7 +22,8 @@ For things to do, see [Milestone 0.50](https://github.com/opendatatrentino/opene
 
 ### Design principles
 
-- OpenEntity should be a generic interface to support a variety of knowledge bases
+OpenEntity should be a generic interface to support a variety of knowledge bases:
+
 - The API should be simple, without Java generics and deep class hierarchies
 - Immutable classes should be used wherever possible
 - Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
