@@ -28,7 +28,7 @@ OpenEntity should be a generic interface to support a variety of knowledge bases
 - Immutable classes should be used wherever possible
 - Classes should be expected to have missing values, either because not offered by the knowledge base (it might not support concepts) or too expensive to fetch (for example, batch read of entities might not be available). 
 - Implementations will not be concerned with serialization, so API users will be able to use any serialization framework they prefer. TODO we might provide how-to examples/interfaces with Jackson in a separate module, though
-- Provenance will be handled in the separate <a href="https://github.com/opendatatrentino/traceprov" target="_blank">TraceProv </a> repository. Since currently most projects will depend on TraceProv, utility functions should go there, in <a href="https://github.com/opendatatrentino/traceprov/blob/master/src/main/java/eu/trentorise/opendata/traceprov/impl/TraceProvUtils.java" target="_blank"> TraceProvUtils </a> class
+- Provenance will be handled in the separate <a href="https://github.com/opendatatrentino/traceprov" target="_blank">TraceProv </a> repository. Since currently most projects will depend on TraceProv, utility functions should go there, in <a href="https://github.com/opendatatrentino/traceprov/blob/master/src/main/java/eu/trentorise/opendata/commons/OdtUtils.java" target="_blank"> OdtUtils </a> class
 
 ### Immutability
 
@@ -43,7 +43,7 @@ Immutable objects require shallow cloning of the object anytime a modification i
     SomeClass someObject = ...
     SomeClass copy2 = kryo.copyShallow(someObject);
 ```
-TODO check alternatives
+Another alternative is using _immutables.org_ to generate builders, as [already done in TraceProv](https://github.com/opendatatrentino/traceprov/wiki/Contributing)  
 
 #### with methods
 
